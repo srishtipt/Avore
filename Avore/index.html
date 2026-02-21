@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AVORÉ — Michael Jackson Collection</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hi"></div>
+
+<section class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1920&q=85" alt="Avoré MJ Collection"></div>
+  <div class="hero-content">
+    <a href="all-products.html" class="hero-btn">SHOP ALL</a>
+    <a href="winter.html" class="hero-btn">SHOP NEW ARRIVALS</a>
+  </div>
+</section>
+
+<div class="sec-label">
+  <h2>HOUSE OF AVOR&#201;</h2>
+  <a href="all-products.html">Discover More</a>
+</div>
+<div class="product-grid" id="mainGrid"></div>
+<div class="discover-wrap"><a href="all-products.html" class="discover-btn">Discover More</a></div>
+
+<div class="carousel-section">
+  <div class="carousel-hd">
+    <h2>A/W 2025</h2>
+    <div class="car-controls">
+      <button class="c-arr" id="cp">&#8249;</button>
+      <span class="car-pag" id="cpag">1 / of 5</span>
+      <button class="c-arr" id="cn">&#8250;</button>
+    </div>
+  </div>
+  <div class="carousel-scroll" id="cs"><div class="carousel-inner" id="ci"></div></div>
+</div>
+
+<div class="sec-label" style="border-top:1px solid #e5e5e5">
+  <h2>Our Picks</h2>
+  <a href="all-products.html">Discover More</a>
+</div>
+<div class="picks-grid" id="picksGrid"></div>
+<div class="discover-wrap"><a href="all-products.html" class="discover-btn">Discover More</a></div>
+
+<div class="artists-section">
+  <p class="artists-sub">Check Out Through The Button Below</p>
+  <a href="#" class="artists-link">ARTISTS STYLING OUR PIECES</a>
+  <p class="artists-names">AP DHILLON &nbsp;&bull;&nbsp; HONEY SINGH &nbsp;&bull;&nbsp; WAZIR PATAR &nbsp;&bull;&nbsp; RAGA &nbsp;&bull;&nbsp; KARAN AUJLA &nbsp;&bull;&nbsp; KING &amp; MANY MORE</p>
+  <div class="artists-vids">
+    <div class="a-vid"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=330&q=80" alt=""><div class="a-vid-play"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#fff" stroke="none"/></svg></div></div>
+    <div class="a-vid"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=330&q=80" alt=""><div class="a-vid-play"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#fff" stroke="none"/></svg></div></div>
+    <div class="a-vid"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=330&q=80" alt=""><div class="a-vid-play"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="#fff" stroke="none"/></svg></div></div>
+  </div>
+</div>
+
+<div class="faq-section">
+  <p class="faq-title">F.A.Q.</p>
+  <div class="faq-item"><button class="faq-btn"><span class="faq-q">How can I track my order?</span><span class="faq-ic">+</span></button><div class="faq-panel"><p>Please request for the tracking link (share your order ID) on our Instagram @avore.com or mail us: customersupport@avore.com — We respond within 24 working hours.</p></div></div>
+  <div class="faq-item"><button class="faq-btn"><span class="faq-q">What's your return policy if I change my mind?</span><span class="faq-ic">+</span></button><div class="faq-panel"><p>Easy returns &amp; exchanges: get in touch within 3 days.</p></div></div>
+  <div class="faq-item"><button class="faq-btn"><span class="faq-q">How can I reach out if I have questions or issues?</span><span class="faq-ic">+</span></button><div class="faq-panel"><p>You can contact us through the contact us page and at our Instagram!</p></div></div>
+  <div class="faq-item"><button class="faq-btn"><span class="faq-q">Do you offer sustainable or eco-friendly options?</span><span class="faq-ic">+</span></button><div class="faq-panel"><p>Vegan leather &amp; only pure organic cotton. We make sure we are fair &amp; honest.</p></div></div>
+  <div class="faq-item"><button class="faq-btn"><span class="faq-q">Celebrities styling our pieces</span><span class="faq-ic">+</span></button><div class="faq-panel"><p>Over 25,000 orders shipped &amp; around 15+ artists styled. Check it out on our Instagram!!</p></div></div>
+</div>
+
+<div id="si"></div>
+<div id="fi"></div>
+
+<script src="products.js"></script>
+<script src="shared.js"></script>
+<script>
+injectPage('index');
+initFaq();
+
+var w=AVORE_PRODUCTS.filter(function(p){return p.cat==='winter';});
+var t=AVORE_PRODUCTS.filter(function(p){return p.cat==='tops';});
+var b=AVORE_PRODUCTS.filter(function(p){return p.cat==='bottoms';});
+
+renderGrid('mainGrid', w.slice(0,5).concat(t.slice(0,3)).concat(b.slice(0,2)));
+document.getElementById('ci').innerHTML = w.slice(0,8).map(cardHTML).join('');
+renderGrid('picksGrid', t.slice(0,4).concat(b.slice(0,4)));
+initCarousel('cs','cp','cn','cpag');
+</script>
+</body>
+</html>

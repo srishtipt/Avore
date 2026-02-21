@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cart — AVORÉ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hi"></div>
+
+<main class="cart-page">
+  <h1>Your Cart (<span id="cartCount">0</span>)</h1>
+  <div id="cartContent"></div>
+</main>
+
+<div id="si"></div>
+<div id="fi"></div>
+
+<script src="products.js"></script>
+<script src="shared.js"></script>
+<script>
+injectPage('');
+
+function fmt(n){return'Rs. '+n.toLocaleString('en-IN')+'.00';}
+
+function renderCartPage(){
+  var items=CART.get();
+  var count=CART.count();
+  var total=CART.total();
+  document.getElementById('cartCount').textContent=count;
+  var el=document.getElementById('cartContent');
+
+  if(items.length===0){
+    el.innerHTML='<div class="cart-empty-page">'+
+      '<h2>Your cart is empty</h2>'+
+      '<a href="all-products.html">Continue Shopping</a>'+
+    '</div>';
+    return;
+  }
+
+  var itemsHTML=items.map(function(it){
+    return'<div class="cp-item" data-id="'+it.id+'" data-size="'+it.size+'">'+
+      '<div class="cp-item-img"><img src="'+it.img1+'" alt="'+it.name+'"></div>'+
+      '<div class="cp-item-info">'+
+        '<p class="cp-item-name">'+it.name+'</p>'+
+        '<p class="cp-item-size">Size: '+it.size+'</p>'+
+        '<p class="cp-item-price">'+fmt(it.price)+' &times; '+it.quantity+' = '+fmt(it.price*it.quantity)+'</p>'+
+        '<div class="cp-qty-row">'+
+          '<button class="cp-qty-btn" onclick="cpQty('+it.id+',\''+it.size+'\','+(it.quantity-1)+')">&#8722;</button>'+
+          '<span class="cp-qty-num">'+it.quantity+'</span>'+
+          '<button class="cp-qty-btn" onclick="cpQty('+it.id+',\''+it.size+'\','+(it.quantity+1)+')">+</button>'+
+          '<button class="cp-remove" onclick="cpRemove('+it.id+',\''+it.size+'\')">Remove</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+
+  var subtotal=total;
+  var shipping=subtotal>=1999?0:199;
+  var grand=subtotal+shipping;
+
+  el.innerHTML='<div class="cart-page-inner">'+
+    '<div class="cart-page-items">'+itemsHTML+'</div>'+
+    '<div class="cart-summary">'+
+      '<h2>Order Summary</h2>'+
+      '<div class="summary-row"><span>Subtotal</span><span>'+fmt(subtotal)+'</span></div>'+
+      '<div class="summary-row"><span>Shipping</span><span>'+(shipping===0?'FREE':fmt(shipping))+'</span></div>'+
+      (shipping>0?'<div class="summary-row" style="color:#888;font-size:10px"><span>Add Rs. '+(1999-subtotal).toLocaleString('en-IN')+'.00 more for free shipping</span></div>':'')+
+      '<div class="summary-total"><span>Total</span><span>'+fmt(grand)+'</span></div>'+
+      '<button class="summary-checkout">PROCEED TO CHECKOUT</button>'+
+      '<p style="font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#aaa;text-align:center;margin-top:14px">Secure checkout &bull; Encrypted payments</p>'+
+    '</div>'+
+  '</div>';
+}
+
+function cpQty(id,size,q){CART.setQty(id,size,q);renderCartPage();}
+function cpRemove(id,size){CART.remove(id,size);renderCartPage();}
+
+renderCartPage();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Accessories — AVORÉ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hi"></div>
+<div class="page-hero"><h1>Accessories</h1></div>
+<div class="product-grid" id="grid"></div>
+<div id="fi"></div>
+<script src="products.js"></script>
+<script src="shared.js"></script>
+<script>injectPage('accessories');renderGrid('grid',AVORE_PRODUCTS.filter(function(p){return p.cat==='accessories';}));</script>
+</body>
+</html>

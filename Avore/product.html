@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Product — AVORÉ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hi"></div>
+
+<div class="product-page" id="productPage">
+  <p style="padding:80px 24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#aaa">Loading...</p>
+</div>
+
+<div class="prod-added-toast" id="toast">Added to Cart</div>
+
+<div id="fi"></div>
+
+<script src="products.js"></script>
+<script src="shared.js"></script>
+<script>
+injectPage('');
+
+var params=new URLSearchParams(window.location.search);
+var pid=parseInt(params.get('id'),10);
+var prod=null;
+for(var i=0;i<AVORE_PRODUCTS.length;i++){if(AVORE_PRODUCTS[i].id===pid){prod=AVORE_PRODUCTS[i];break;}}
+
+var selectedSize=null;
+var mainImgEl=null;
+var activeThumb=0;
+
+var reviews=[
+  {name:"ARYAN K.",date:"Feb 2025",stars:5,text:"Incredible quality. The Thriller Jacket arrived perfectly packaged and looks exactly as described. Stage-worthy."},
+  {name:"PRIYA S.",date:"Jan 2025",stars:5,text:"Absolutely love it. Bought for my partner as a gift and it was a massive hit. The detail is amazing."},
+  {name:"RITESH M.",date:"Dec 2024",stars:4,text:"Great piece. Shipping was a bit slow but the product quality makes up for it. Very MJ-authentic feel."}
+];
+
+function starsHTML(n){
+  var h='';
+  for(var i=1;i<=5;i++){h+='<span class="star'+(i<=n?'':' empty')+'">&#9733;</span>';}
+  return h;
+}
+
+function setMainImg(src){if(mainImgEl)mainImgEl.src=src;}
+
+function selectThumb(idx,imgs){
+  activeThumb=idx;
+  document.querySelectorAll('.prod-thumb').forEach(function(t,i){t.classList.toggle('active',i===idx);});
+  setMainImg(imgs[idx]);
+}
+
+function renderProduct(){
+  if(!prod){
+    document.getElementById('productPage').innerHTML='<p style="padding:80px 24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#999">Product not found. <a href="all-products.html" style="text-decoration:underline">Browse all products</a></p>';
+    return;
+  }
+  document.title=prod.name+' — AVORÉ';
+
+  var imgs=[prod.img1];
+  if(prod.img2)imgs.push(prod.img2);
+  if(prod.img3)imgs.push(prod.img3);
+  if(prod.img4)imgs.push(prod.img4);
+
+  var thumbsHTML=imgs.map(function(src,i){
+    return'<div class="prod-thumb'+(i===0?' active':'')+'" onclick="selectThumb('+i+',currentImgs)">'+
+      '<img src="'+src+'" alt="'+prod.name+'">'+
+    '</div>';
+  }).join('');
+
+  var sizesHTML=prod.sizes.map(function(s){
+    return'<button class="size-btn" onclick="selectSize(this,\''+s+'\')">'+(s==='ONE SIZE'?'ONE SIZE':s)+'</button>';
+  }).join('');
+
+  var revHTML=reviews.map(function(r){
+    return'<div class="review-item">'+
+      '<div class="review-hd"><span class="review-name">'+r.name+'</span><span class="review-date">'+r.date+'</span></div>'+
+      '<div class="stars">'+starsHTML(r.stars)+'</div>'+
+      '<p class="review-text">'+r.text+'</p>'+
+    '</div>';
+  }).join('');
+
+  document.getElementById('productPage').innerHTML=
+    '<div class="prod-gallery">'+
+      '<div class="prod-thumbs">'+thumbsHTML+'</div>'+
+      '<div class="prod-main-img"><img id="mainImg" src="'+imgs[0]+'" alt="'+prod.name+'"></div>'+
+    '</div>'+
+    '<div class="prod-detail">'+
+      '<p class="prod-brand">AVOR\u00c9</p>'+
+      '<h1 class="prod-name">'+prod.name+'</h1>'+
+      '<p class="prod-price">'+
+        (prod.origDisplay?'<span class="prod-orig-price">'+prod.origDisplay+'</span>':'')+
+        prod.display+
+      '</p>'+
+      '<p class="prod-tax-note">Tax included. Shipping calculated at checkout.</p>'+
+
+      '<div class="prod-size-label"><span>Select Size</span><a href="#">Size Guide</a></div>'+
+      '<div class="size-grid">'+sizesHTML+'</div>'+
+
+      (prod.soldOut?
+        '<button class="atc-btn" disabled>SOLD OUT</button>':
+        '<button class="atc-btn" id="atcBtn" onclick="addToCartNow()">ADD TO BAG</button>'
+      )+
+      '<button class="wishlist-btn">+ ADD TO WISHLIST</button>'+
+
+      '<hr class="prod-sep">'+
+      '<p class="prod-desc-label">Description</p>'+
+      '<p class="prod-desc">'+prod.desc+'</p>'+
+
+      '<div class="prod-delivery">'+
+        '<h4>Delivery &amp; Returns</h4>'+
+        '<p>&#128230; Standard Delivery: 5&#8211;7 business days</p>'+
+        '<p>&#9889; Express Delivery: 2&#8211;3 business days</p>'+
+        '<p>&#8617; Free returns within 3 days of delivery</p>'+
+      '</div>'+
+
+      '<div class="prod-accordion">'+
+        '<div class="acc-item"><button class="acc-btn"><span>Composition &amp; Care</span><span class="acc-ic">+</span></button>'+
+        '<div class="acc-panel"><p>Premium quality materials. Composition varies by product. Follow care label instructions. Dry clean recommended for leather items.</p></div></div>'+
+
+        '<div class="acc-item"><button class="acc-btn"><span>Origin</span><span class="acc-ic">+</span></button>'+
+        '<div class="acc-panel"><p>Designed and conceptualised in India. Manufactured under fair working conditions.</p></div></div>'+
+
+        '<div class="acc-item"><button class="acc-btn"><span>Shipping Policy</span><span class="acc-ic">+</span></button>'+
+        '<div class="acc-panel"><p>We ship globally. Orders are processed within 1&#8211;2 business days. You will receive tracking information via email once your order has been dispatched.</p></div></div>'+
+      '</div>'+
+
+      '<div class="prod-reviews">'+
+        '<h4>Customer Reviews</h4>'+
+        '<div class="review-summary">'+
+          '<div class="stars">'+starsHTML(5)+'</div>'+
+          '<span class="review-count">4.8 ('+reviews.length+' reviews)</span>'+
+        '</div>'+
+        revHTML+
+      '</div>'+
+    '</div>';
+
+  mainImgEl=document.getElementById('mainImg');
+  window.currentImgs=imgs;
+  initAccordion();
+}
+
+function selectSize(btn,s){
+  selectedSize=s;
+  document.querySelectorAll('.size-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+function addToCartNow(){
+  if(!selectedSize){
+    var btns=document.querySelectorAll('.size-btn');
+    if(btns.length>0){alert('Please select a size first.');return;}
+    selectedSize=prod.sizes[0];
+  }
+  CART.add(prod,selectedSize,1);
+  var toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(function(){toast.classList.remove('show');},2400);
+  openDrawer();
+}
+
+renderProduct();
+</script>
+</body>
+</html>
